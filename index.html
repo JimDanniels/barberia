@@ -137,8 +137,38 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 @keyframes bub{0%{transform:scale(0) rotate(-10deg);opacity:0}15%{transform:scale(1.1) rotate(3deg);opacity:1}25%{transform:scale(1) rotate(-2deg)}85%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 
 /* ============ CALENDARIO (en el vidrio) ============ */
-#calendario{background:linear-gradient(160deg,#cfe4ea 0%,#9fbcc6 100%)}
-.glass{margin:14px;background:rgba(255,255,255,.92);border:var(--trazo);border-radius:4px;padding:12px 10px 14px;position:relative;box-shadow:0 0 0 6px var(--tinta)}
+/* Escena: esquina superior derecha de la mampara, con muro y manilla */
+#calendario{background:var(--papel)}
+.door-scene{
+  position:relative;flex:1 0 auto;padding:58px 62px 250px 14px;overflow:hidden;
+  background:linear-gradient(160deg,#d6e8ee 0%,#a9c6d0 60%,#97b8c3 100%);
+}
+/* muro vino: dintel arriba y franja a la derecha */
+.door-scene::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(var(--magenta),var(--magenta)) top/100% 26px no-repeat,
+    linear-gradient(var(--magenta),var(--magenta)) right/26px 100% no-repeat;
+}
+/* marco negro de la mampara (arriba y derecha) */
+.door-scene::after{
+  content:"";position:absolute;top:26px;right:26px;bottom:-10px;left:-10px;pointer-events:none;
+  border-top:16px solid var(--tinta);border-right:16px solid var(--tinta);
+}
+/* reflejos del vidrio */
+.reflejo{position:absolute;pointer-events:none;background:rgba(255,255,255,.55);height:7px;border-radius:4px;transform:rotate(-38deg)}
+.reflejo.r1{width:140px;top:120px;left:-20px}
+.reflejo.r2{width:70px;top:150px;left:10px;opacity:.6}
+.reflejo.r3{width:120px;bottom:60px;right:70px}
+/* manilla vertical de acero cerca del marco */
+.manilla{position:absolute;right:58px;bottom:72px;width:56px;height:150px;pointer-events:none}
+.manilla .barra{position:absolute;left:18px;top:0;width:18px;height:150px;border-radius:9px;
+  background:linear-gradient(90deg,#9a979d,#e9e7ea 45%,#8d8a8f);border:3px solid var(--tinta)}
+.manilla .base{position:absolute;left:4px;width:46px;height:14px;border-radius:4px;background:#bdbac0;border:3px solid var(--tinta)}
+.manilla .b1{top:14px}
+.manilla .b2{top:96px}
+.glass{background:rgba(255,255,255,.95);border:var(--trazo);border-radius:3px;padding:14px 10px 14px;position:relative;
+  box-shadow:5px 6px 0 rgba(22,19,26,.35);transform:rotate(-1.2deg);z-index:2}
 .glass::before,.glass::after{content:"";position:absolute;top:-10px;width:56px;height:20px;background:rgba(200,196,190,.85);border:2px solid var(--tinta)}
 .glass::before{left:16px;transform:rotate(-6deg)}
 .glass::after{right:16px;transform:rotate(5deg)}
@@ -395,6 +425,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   <!-- Calendario -->
   <section class="screen" id="calendario" data-mode="user">
     <div class="top"><button class="back" data-back aria-label="Volver">←</button><h2>Reserva tu hora</h2></div>
+    <div class="door-scene">
+    <span class="reflejo r1"></span><span class="reflejo r2"></span><span class="reflejo r3"></span>
     <div class="glass">
       <div class="row"><strong>Diciembre 2026</strong><span class="muted">Elige un día</span></div>
       <div class="month" id="month"></div>
@@ -405,6 +437,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       <div class="slots" id="slots"></div>
       <div class="legend"><span><i style="background:#fff"></i>Libre</span><span><i style="background:#e2e2e2"></i>Tomada (tag)</span><span><i style="background:var(--tinta)"></i>Bloqueada</span></div>
       <p class="muted" style="margin-top:8px">El 10 de 15:00 a 18:00 el barbero está a domicilio.</p>
+    </div>
+    <div class="manilla" aria-hidden="true"><span class="base b1"></span><span class="base b2"></span><span class="barra"></span></div>
     </div>
   </section>
 
