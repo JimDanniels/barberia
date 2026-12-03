@@ -78,11 +78,24 @@ p{line-height:1.5}
 
 /* Navegación inferior */
 .tabbar{
-  position:absolute;bottom:0;left:0;right:0;display:flex;background:var(--tinta);border-top:var(--trazo);z-index:10;
+  position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:space-evenly;align-items:flex-end;
+  z-index:10;pointer-events:none;padding:0 6px;
 }
-.tabbar button{flex:1;background:none;border:0;color:var(--papel);padding:10px 2px 12px;font-size:11px;font-weight:600}
-.tabbar button svg{display:block;margin:0 auto 3px;width:22px;height:22px}
-.tabbar button.on{color:var(--papel);text-decoration:underline;text-underline-offset:4px}
+.tabbar button{
+  pointer-events:auto;min-width:68px;padding:7px 9px 5px;background:var(--tinta);color:var(--papel);
+  border:3px solid var(--tinta);outline:4px solid var(--papel);
+  border-radius:20px 14px 22px 12px;box-shadow:4px 5px 0 rgba(0,0,0,.45);
+  font-family:var(--display);font-size:15px;letter-spacing:.5px;line-height:1;white-space:nowrap;
+  transition:transform .15s;
+}
+.tabbar button:nth-child(1){transform:rotate(-6deg)}
+.tabbar button:nth-child(2){transform:rotate(4deg) translateY(-4px)}
+.tabbar button:nth-child(3){transform:rotate(-3deg)}
+.tabbar button:nth-child(4){transform:rotate(6deg) translateY(-3px)}
+.tabbar button svg{display:block;margin:0 auto 3px;width:30px;height:30px;color:var(--papel)}
+.tabbar button.on{background:var(--magenta);border-color:var(--tinta)}
+.tabbar button:active{transform:scale(.94)}
+#adminTabs button{font-size:13px}
 
 /* ============ BIENVENIDA ============ */
 #bienvenida{background:var(--tinta);color:var(--papel);justify-content:center;align-items:center;text-align:center;padding:24px;position:relative;overflow:hidden}
@@ -247,14 +260,23 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 .tbl td{padding:8px 4px;border-bottom:2px dashed var(--piedra)}
 .small-btn{border:2px solid var(--tinta);border-radius:8px;background:var(--papel);padding:4px 8px;font-size:12px;font-weight:700}
 
-.note{position:absolute;left:12px;right:12px;bottom:66px;text-align:center;font-size:12px;font-weight:700;color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:12px;padding:4px 8px;z-index:4}
+.note{position:absolute;left:12px;right:12px;bottom:166px;text-align:center;font-size:12px;font-weight:700;color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:12px;padding:4px 8px;z-index:4}
 
-/* Mural: vista del centro de la mampara doble (dos hojas y sus manillas) */
-#mural{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d6e8ee%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23a9c6d0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2397b8c3%22/%3E%3C/linearGradient%3E%20%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238d8a8f%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ecebee%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8a8f%22/%3E%3C/linearGradient%3E%3C/defs%3E%20%3Crect%20width%3D%22400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%20%3Cpath%20d%3D%22M-20%20300%20L140%20140%20M-20%20340%20L90%20230%20M250%20760%20L420%20590%20M300%20780%20L420%20660%20M60%20700%20L150%20610%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.45%22/%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2212%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22388%22%20y%3D%220%22%20width%3D%2212%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22181%22%20y%3D%220%22%20width%3D%2217%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22202%22%20y%3D%220%22%20width%3D%2217%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22198%22%20y%3D%220%22%20width%3D%224%22%20height%3D%22800%22%20fill%3D%22%235f5c62%22/%3E%20%3Cg%20stroke%3D%22%2316131a%22%20stroke-width%3D%223%22%3E%20%3Crect%20x%3D%22150%22%20y%3D%22300%22%20width%3D%2226%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%23bdbac0%22/%3E%3Crect%20x%3D%22150%22%20y%3D%22470%22%20width%3D%2226%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%23bdbac0%22/%3E%20%3Crect%20x%3D%22152%22%20y%3D%22290%22%20width%3D%2214%22%20height%3D%22200%22%20rx%3D%227%22%20fill%3D%22url%28%23m%29%22/%3E%20%3Crect%20x%3D%22224%22%20y%3D%22300%22%20width%3D%2226%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%23bdbac0%22/%3E%3Crect%20x%3D%22224%22%20y%3D%22470%22%20width%3D%2226%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%23bdbac0%22/%3E%20%3Crect%20x%3D%22234%22%20y%3D%22290%22%20width%3D%2214%22%20height%3D%22200%22%20rx%3D%227%22%20fill%3D%22url%28%23m%29%22/%3E%20%3C/g%3E%3C/svg%3E") center/cover no-repeat, #a9c6d0}
+/* Mural: centro de la mampara corredera; manillas solo en los extremos */
+#mural{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d6e8ee%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23a9c6d0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2397b8c3%22/%3E%3C/linearGradient%3E%20%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238d8a8f%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ecebee%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8a8f%22/%3E%3C/linearGradient%3E%3C/defs%3E%20%3Crect%20width%3D%22400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%20%3Cpath%20d%3D%22M-20%20300%20L140%20140%20M-20%20340%20L90%20230%20M250%20760%20L420%20590%20M300%20780%20L420%20660%20M60%20700%20L150%20610%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.45%22/%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2214%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22386%22%20y%3D%220%22%20width%3D%2214%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22188%22%20y%3D%220%22%20width%3D%2212%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22200%22%20y%3D%220%22%20width%3D%2212%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22199%22%20y%3D%220%22%20width%3D%222%22%20height%3D%22800%22%20fill%3D%22%235f5c62%22/%3E%20%3Cg%20stroke%3D%22%2316131a%22%20stroke-width%3D%223%22%3E%20%3Crect%20x%3D%2218%22%20y%3D%22330%22%20width%3D%2212%22%20height%3D%22150%22%20rx%3D%226%22%20fill%3D%22url%28%23m%29%22/%3E%20%3Crect%20x%3D%22370%22%20y%3D%22330%22%20width%3D%2212%22%20height%3D%22150%22%20rx%3D%226%22%20fill%3D%22url%28%23m%29%22/%3E%20%3C/g%3E%3C/svg%3E") center/cover no-repeat, #a9c6d0}
 #mural .top{background:var(--magenta);color:var(--papel);border-bottom:var(--trazo)}
 #mural .pad .panel, #mural .wait-card{box-shadow:5px 6px 0 rgba(22,19,26,.3);background:rgba(255,255,255,.8);backdrop-filter:blur(1.5px)}
 #mural .pad .panel[style*="tinta"], #mural .score, #mural .anuncio{background:rgba(22,19,26,.86)!important}
 #mural h3{display:inline-block;background:var(--papel);border:var(--trazo);border-radius:8px;padding:2px 12px}
+@media (max-width:600px){
+  body{background:var(--tinta)}
+  .proto-bar{display:none}
+  .phone{width:100vw;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none}
+}
+.proto-mini{display:none;position:fixed;top:10px;right:10px;z-index:60;width:42px;height:42px;padding:0;font-size:20px;font-weight:800;line-height:1;
+  background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);border-radius:50%;transform:rotate(8deg);box-shadow:3px 3px 0 var(--tinta)}
+.pad{padding-bottom:130px}
+@media (max-width:600px){.proto-mini{display:block}.top{padding-right:62px}.time-switch{right:62px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -271,6 +293,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     <symbol id="t-crown" viewBox="0 0 48 48"><path d="M6 36L9 14l9 10 6-14 6 14 9-10 3 22z" fill="#fba0ba" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
     <symbol id="t-blade" viewBox="0 0 48 48"><path d="M6 30L30 8l10 10-24 22z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M16 40l-8 4 2-8" fill="#fba0ba" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 30l12-11" stroke="#fba0ba" stroke-width="3"/></symbol>
     <symbol id="t-vinyl" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="6" fill="#fba0ba" stroke="#fff" stroke-width="2"/></symbol>
+    <symbol id="t-calg" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="28" rx="4" fill="none" stroke="#fff" stroke-width="3"/><path d="M7 19h34" stroke="#fff" stroke-width="3"/><path d="M15 5v9M33 5v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M16 28l5 5 10-10" fill="none" stroke="#fba0ba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 38v6M30 38v4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v10h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
@@ -290,6 +313,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   <button id="mute" aria-pressed="false">Sonido: sí</button>
 </div>
 
+<button class="proto-mini" id="protoMini" aria-label="Cambiar a vista barbero" title="Cambiar vista cliente / barbero">⇄</button>
 <main class="phone" id="phone">
 
   <!-- ===================== CLIENTE ===================== -->
@@ -328,8 +352,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
         <path d="M168 420 L206 423 L206 476 L168 479 Z" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
         <path d="M174 436 L200 437 M174 446 L200 447 M174 456 L200 457 M174 466 L200 467" stroke="#16131a" stroke-width="1.2"/>
         <!-- manillas -->
-        <path d="M208 470 L212 470 L212 540 L208 541 Z" fill="#d7d4da" stroke="#16131a" stroke-width="2.5"/>
-        <path d="M230 470 L234 470 L234 540 L230 541 Z" fill="#d7d4da" stroke="#16131a" stroke-width="2.5"/>
+        <path d="M155 470 L159 470 L159 545 L155 546 Z" fill="#d7d4da" stroke="#16131a" stroke-width="2.5"/>
+        <path d="M282 470 L286 470 L286 535 L282 536 Z" fill="#d7d4da" stroke="#16131a" stroke-width="2.5"/>
         <!-- poste de barbería -->
         <path d="M328 340 L352 338 L352 350 L328 352 Z" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
         <path d="M332 352 L348 350 L348 448 L332 452 Z" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
@@ -452,8 +476,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
             </g>
             <text x="232" y="378" text-anchor="middle" font-family="Bangers, Impact" font-size="12" fill="#84355a">RESERVA AQUÍ</text>
             <use id="doorTag" href="#t-mic" x="246" y="408" width="26" height="26" opacity="0"/>
-            <rect x="222" y="470" width="6" height="40" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
-            <rect x="236" y="470" width="6" height="40" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
+            <rect x="178" y="470" width="6" height="40" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
+            <rect x="280" y="470" width="6" height="40" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
           </g>
           <!-- poste de barbería -->
           <rect x="314" y="290" width="30" height="10" rx="3" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
@@ -477,7 +501,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
         </svg>
       </div>
       <div class="hint" id="hint"><span>Toca la puerta para reservar</span></div>
-      <button class="btn primary" id="verHoras" style="position:absolute;left:16px;right:16px;width:auto;bottom:100px;z-index:4">Ver horas disponibles</button>
+      <button class="btn primary" id="verHoras" style="position:absolute;left:16px;right:16px;width:auto;bottom:104px;z-index:4">Ver horas disponibles</button>
     </div>
     <div class="note" id="openState"></div>
   </section>
@@ -642,10 +666,10 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   </section>
 
   <nav class="tabbar" id="userTabs" aria-label="Navegación cliente">
-    <button data-go="mural" data-t="mural"><svg><use href="#i-home"/></svg>Mural</button>
-    <button data-go="frontis" data-t="frontis"><svg><use href="#i-cal"/></svg>Reservar</button>
-    <button data-go="catalogo" data-t="catalogo"><svg><use href="#i-tag"/></svg>Servicios</button>
-    <button data-go="beneficios" data-t="beneficios"><svg><use href="#i-star"/></svg>Beneficios</button>
+    <button data-go="mural" data-t="mural"><svg><use href="#t-spray"/></svg>Mural</button>
+    <button data-go="frontis" data-t="frontis"><svg><use href="#t-calg"/></svg>Reservar</button>
+    <button data-go="catalogo" data-t="catalogo"><svg><use href="#t-blade"/></svg>Servicios</button>
+    <button data-go="beneficios" data-t="beneficios"><svg><use href="#t-crown"/></svg>Beneficios</button>
   </nav>
 
   <!-- ===================== ADMINISTRADOR ===================== -->
@@ -665,7 +689,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       <div class="alert"><strong>En 10 minutos:</strong> corte de Mr. Fade a las 16:00.</div>
       <div class="alert"><strong>Hora modificada:</strong> El Flaco pasó del jueves 11:00 al viernes 12:00. Se avisó a la lista de espera.</div>
       <div style="overflow-x:auto"><table class="agenda" id="agendaTbl"></table></div>
-      <p class="muted" style="margin-top:8px">Rosa: reservado (con tag). Gris: bloqueado.</p>
+      <p class="muted" style="margin-top:8px">Gris claro: reservado (con tag). Gris oscuro: bloqueado.</p>
       <h3>Bloquear tiempo</h3>
       <div class="panel"><div class="row"><span>Almuerzo diario 14:00–15:00</span><button class="toggle" aria-pressed="true" aria-label="Almuerzo"></button></div></div>
       <div class="panel"><div class="row"><span>A domicilio · jue 10, 15:00–18:00</span><button class="toggle" aria-pressed="true" aria-label="A domicilio"></button></div><p class="muted">Bloquea el tramo, muestra aviso en la app y notifica a los clientes.</p></div>
@@ -777,6 +801,7 @@ function setMode(admin){
   show(admin ? 'a-login' : (state.logged ? 'frontis' : 'bienvenida'), false);
 }
 $('#modeUser').onclick = () => setMode(false);
+$('#protoMini').onclick = () => { const admin = $('#modeAdmin').getAttribute('aria-pressed')!=='true'; setMode(admin); $('#protoMini').setAttribute('aria-label', admin ? 'Cambiar a vista cliente' : 'Cambiar a vista barbero'); };
 $('#modeAdmin').onclick = () => setMode(true);
 $('#restart').onclick = () => { state.logged=false; state.history=[]; $('#doorTag').setAttribute('opacity','0'); setMode(false); };
 $('#mute').onclick = e => { state.muted = !state.muted; e.target.textContent = 'Sonido: ' + (state.muted?'no':'sí'); e.target.setAttribute('aria-pressed', state.muted); };
