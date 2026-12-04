@@ -78,15 +78,35 @@ p{line-height:1.5}
 
 /* Navegación inferior */
 .tabbar{
-  position:absolute;bottom:0;left:0;right:0;display:flex;background:var(--tinta);border-top:var(--trazo);z-index:10;
+  position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:space-evenly;align-items:flex-end;
+  z-index:10;pointer-events:none;padding:0 6px;
 }
-.tabbar button{flex:1;background:none;border:0;color:var(--papel);padding:10px 2px 12px;font-size:11px;font-weight:600}
-.tabbar button svg{display:block;margin:0 auto 3px;width:22px;height:22px}
-.tabbar button.on{color:var(--papel);text-decoration:underline;text-underline-offset:4px}
+.tabbar button{
+  pointer-events:auto;min-width:68px;padding:7px 9px 5px;background:var(--tinta);color:var(--papel);
+  border:3px solid var(--tinta);outline:4px solid var(--papel);
+  border-radius:20px 14px 22px 12px;box-shadow:4px 5px 0 rgba(0,0,0,.45);
+  font-family:var(--display);font-size:15px;letter-spacing:.5px;line-height:1;white-space:nowrap;
+  transition:transform .15s;
+}
+.tabbar button:nth-child(1){transform:rotate(-6deg)}
+.tabbar button:nth-child(2){transform:rotate(4deg) translateY(-4px)}
+.tabbar button:nth-child(3){transform:rotate(-3deg)}
+.tabbar button:nth-child(4){transform:rotate(6deg) translateY(-3px)}
+.tabbar button svg{display:block;margin:0 auto 3px;width:30px;height:30px;color:var(--papel)}
+.tabbar button.on{background:var(--magenta);border-color:var(--tinta)}
+.tabbar button:active{transform:scale(.94)}
+#adminTabs button{font-size:13px}
 
 /* ============ BIENVENIDA ============ */
-#bienvenida{background:var(--tinta);color:var(--papel);justify-content:center;align-items:center;text-align:center;padding:24px}
-.logo-ring{width:190px;height:190px;border-radius:50%;border:6px solid var(--papel);display:grid;place-items:center;position:relative;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+#bienvenida{background:var(--tinta);color:var(--papel);justify-content:center;align-items:center;text-align:center;padding:24px;position:relative;overflow:hidden}
+/* Fondo: la barbería vista desde la vereda, en ángulo y más lejos */
+.calle{position:absolute;inset:0;z-index:0}
+.calle svg{width:100%;height:100%;display:block;filter:blur(1.2px) saturate(.9)}
+.calle::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 48%, rgba(22,19,26,.78) 0%, rgba(22,19,26,.55) 45%, rgba(22,19,26,.35) 100%)}
+#bienvenida > *:not(.calle){position:relative;z-index:1}
+#bienvenida p{text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.logo-ring{width:190px;height:190px;border-radius:50%;border:6px solid var(--papel);background:rgba(22,19,26,.85);display:grid;place-items:center;position:relative;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
 .logo-ring::after{content:"";position:absolute;inset:10px;border:2px dashed var(--piedra);border-radius:50%}
 .wordmark{font-family:var(--display);font-size:52px;line-height:.9;letter-spacing:2px;margin-top:22px;animation:pop .7s .25s cubic-bezier(.2,1.6,.4,1) both}
 .wordmark span{color:var(--magenta);-webkit-text-stroke:1px var(--papel)}
@@ -137,8 +157,38 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 @keyframes bub{0%{transform:scale(0) rotate(-10deg);opacity:0}15%{transform:scale(1.1) rotate(3deg);opacity:1}25%{transform:scale(1) rotate(-2deg)}85%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
 
 /* ============ CALENDARIO (en el vidrio) ============ */
-#calendario{background:linear-gradient(160deg,#cfe4ea 0%,#9fbcc6 100%)}
-.glass{margin:14px;background:rgba(255,255,255,.92);border:var(--trazo);border-radius:4px;padding:12px 10px 14px;position:relative;box-shadow:0 0 0 6px var(--tinta)}
+/* Escena: esquina superior derecha de la mampara, con muro y manilla */
+#calendario{background:var(--papel)}
+.door-scene{
+  position:relative;flex:1 0 auto;padding:58px 62px 250px 14px;overflow:hidden;
+  background:linear-gradient(160deg,#d6e8ee 0%,#a9c6d0 60%,#97b8c3 100%);
+}
+/* muro vino: dintel arriba y franja a la derecha */
+.door-scene::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(var(--magenta),var(--magenta)) top/100% 26px no-repeat,
+    linear-gradient(var(--magenta),var(--magenta)) right/26px 100% no-repeat;
+}
+/* marco negro de la mampara (arriba y derecha) */
+.door-scene::after{
+  content:"";position:absolute;top:26px;right:26px;bottom:-10px;left:-10px;pointer-events:none;
+  border-top:16px solid var(--tinta);border-right:16px solid var(--tinta);
+}
+/* reflejos del vidrio */
+.reflejo{position:absolute;pointer-events:none;background:rgba(255,255,255,.55);height:7px;border-radius:4px;transform:rotate(-38deg)}
+.reflejo.r1{width:140px;top:120px;left:-20px}
+.reflejo.r2{width:70px;top:150px;left:10px;opacity:.6}
+.reflejo.r3{width:120px;bottom:60px;right:70px}
+/* manilla vertical de acero cerca del marco */
+.manilla{position:absolute;right:58px;bottom:72px;width:56px;height:150px;pointer-events:none}
+.manilla .barra{position:absolute;left:18px;top:0;width:18px;height:150px;border-radius:9px;
+  background:linear-gradient(90deg,#9a979d,#e9e7ea 45%,#8d8a8f);border:3px solid var(--tinta)}
+.manilla .base{position:absolute;left:4px;width:46px;height:14px;border-radius:4px;background:#bdbac0;border:3px solid var(--tinta)}
+.manilla .b1{top:14px}
+.manilla .b2{top:96px}
+.glass{background:rgba(255,255,255,.95);border:var(--trazo);border-radius:3px;padding:14px 10px 14px;position:relative;
+  box-shadow:5px 6px 0 rgba(22,19,26,.35);transform:rotate(-1.2deg);z-index:2}
 .glass::before,.glass::after{content:"";position:absolute;top:-10px;width:56px;height:20px;background:rgba(200,196,190,.85);border:2px solid var(--tinta)}
 .glass::before{left:16px;transform:rotate(-6deg)}
 .glass::after{right:16px;transform:rotate(5deg)}
@@ -210,7 +260,23 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
 .tbl td{padding:8px 4px;border-bottom:2px dashed var(--piedra)}
 .small-btn{border:2px solid var(--tinta);border-radius:8px;background:var(--papel);padding:4px 8px;font-size:12px;font-weight:700}
 
-.note{position:absolute;left:12px;right:12px;bottom:66px;text-align:center;font-size:12px;font-weight:700;color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:12px;padding:4px 8px;z-index:4}
+.note{position:absolute;left:12px;right:12px;bottom:166px;text-align:center;font-size:12px;font-weight:700;color:var(--tinta);background:var(--papel);border:2px solid var(--tinta);border-radius:12px;padding:4px 8px;z-index:4}
+
+/* Mural: centro de la mampara corredera; manillas solo en los extremos */
+#mural{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d6e8ee%22/%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23a9c6d0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2397b8c3%22/%3E%3C/linearGradient%3E%20%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238d8a8f%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ecebee%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8a8f%22/%3E%3C/linearGradient%3E%3C/defs%3E%20%3Crect%20width%3D%22400%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22/%3E%20%3Cpath%20d%3D%22M-20%20300%20L140%20140%20M-20%20340%20L90%20230%20M250%20760%20L420%20590%20M300%20780%20L420%20660%20M60%20700%20L150%20610%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.45%22/%3E%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2214%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22386%22%20y%3D%220%22%20width%3D%2214%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22188%22%20y%3D%220%22%20width%3D%2212%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22200%22%20y%3D%220%22%20width%3D%2212%22%20height%3D%22800%22%20fill%3D%22%2316131a%22/%3E%20%3Crect%20x%3D%22199%22%20y%3D%220%22%20width%3D%222%22%20height%3D%22800%22%20fill%3D%22%235f5c62%22/%3E%20%3Cg%20stroke%3D%22%2316131a%22%20stroke-width%3D%223%22%3E%20%3Crect%20x%3D%2218%22%20y%3D%22330%22%20width%3D%2212%22%20height%3D%22150%22%20rx%3D%226%22%20fill%3D%22url%28%23m%29%22/%3E%20%3Crect%20x%3D%22370%22%20y%3D%22330%22%20width%3D%2212%22%20height%3D%22150%22%20rx%3D%226%22%20fill%3D%22url%28%23m%29%22/%3E%20%3C/g%3E%3C/svg%3E") center/cover no-repeat, #a9c6d0}
+#mural .top{background:var(--magenta);color:var(--papel);border-bottom:var(--trazo)}
+#mural .pad .panel, #mural .wait-card{box-shadow:5px 6px 0 rgba(22,19,26,.3);background:rgba(255,255,255,.8);backdrop-filter:blur(1.5px)}
+#mural .pad .panel[style*="tinta"], #mural .score, #mural .anuncio{background:rgba(22,19,26,.86)!important}
+#mural h3{display:inline-block;background:var(--papel);border:var(--trazo);border-radius:8px;padding:2px 12px}
+@media (max-width:600px){
+  body{background:var(--tinta)}
+  .proto-bar{display:none}
+  .phone{width:100vw;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none}
+}
+.proto-mini{display:none;position:fixed;top:10px;right:10px;z-index:60;width:42px;height:42px;padding:0;font-size:20px;font-weight:800;line-height:1;
+  background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);border-radius:50%;transform:rotate(8deg);box-shadow:3px 3px 0 var(--tinta)}
+.pad{padding-bottom:130px}
+@media (max-width:600px){.proto-mini{display:block}.top{padding-right:62px}.time-switch{right:62px!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -227,6 +293,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
     <symbol id="t-crown" viewBox="0 0 48 48"><path d="M6 36L9 14l9 10 6-14 6 14 9-10 3 22z" fill="#fba0ba" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></symbol>
     <symbol id="t-blade" viewBox="0 0 48 48"><path d="M6 30L30 8l10 10-24 22z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M16 40l-8 4 2-8" fill="#fba0ba" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M14 30l12-11" stroke="#fba0ba" stroke-width="3"/></symbol>
     <symbol id="t-vinyl" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="6" fill="#fba0ba" stroke="#fff" stroke-width="2"/></symbol>
+    <symbol id="t-calg" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="28" rx="4" fill="none" stroke="#fff" stroke-width="3"/><path d="M7 19h34" stroke="#fff" stroke-width="3"/><path d="M15 5v9M33 5v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M16 28l5 5 10-10" fill="none" stroke="#fba0ba" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 38v6M30 38v4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v10h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
@@ -246,12 +313,59 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   <button id="mute" aria-pressed="false">Sonido: sí</button>
 </div>
 
+<button class="proto-mini" id="protoMini" aria-label="Cambiar a vista barbero" title="Cambiar vista cliente / barbero">⇄</button>
 <main class="phone" id="phone">
 
   <!-- ===================== CLIENTE ===================== -->
 
   <!-- Bienvenida (solo primera visita) -->
   <section class="screen active" id="bienvenida" data-mode="user">
+    <div class="calle" aria-hidden="true">
+      <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fcfe0"/><stop offset="1" stop-color="#d9eef4"/></linearGradient>
+          <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe4ea"/><stop offset="1" stop-color="#93b5c1"/></linearGradient>
+          <clipPath id="postecito"><path d="M332 352 L348 350 L348 448 L332 452 Z"/></clipPath>
+        </defs>
+        <rect width="400" height="800" fill="url(#cielo)"/>
+        <!-- edificio vecino gris a la derecha -->
+        <path d="M380 150 L400 155 L400 640 L380 642 Z" fill="#8d8a8f" stroke="#16131a" stroke-width="3"/>
+        <!-- techo / alero en perspectiva -->
+        <path d="M-10 150 L385 205 L385 228 L-10 182 Z" fill="#9c4a3a" stroke="#16131a" stroke-width="4" stroke-linejoin="round"/>
+        <!-- muro vino en ángulo (se aleja hacia la derecha) -->
+        <path d="M-10 182 L385 228 L385 612 L-10 690 Z" fill="#84355a" stroke="#16131a" stroke-width="4" stroke-linejoin="round"/>
+        <!-- sombra del alero -->
+        <path d="M-10 182 L385 228 L385 248 L-10 208 Z" fill="#16131a" opacity=".18"/>
+        <!-- letrero -->
+        <path d="M40 232 L250 255 L250 300 L40 284 Z" fill="#16131a" stroke="#16131a" stroke-width="3"/>
+        <path d="M64 262 L226 279" stroke="#f7f4ef" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <!-- ventana con afiche -->
+        <path d="M22 330 L112 340 L112 488 L22 500 Z" fill="url(#vidrio)" stroke="#16131a" stroke-width="4"/>
+        <path d="M40 352 L92 358 L92 430 L40 436 Z" fill="#f7f4ef" stroke="#16131a" stroke-width="2.5"/>
+        <path d="M30 470 L60 430" stroke="#fff" stroke-width="4" opacity=".5"/>
+        <!-- puerta de mampara completa en ángulo -->
+        <path d="M140 318 L300 336 L300 620 L140 650 Z" fill="#16131a"/>
+        <path d="M150 330 L216 337 L216 636 L150 646 Z" fill="url(#vidrio)" stroke="#16131a" stroke-width="2"/>
+        <path d="M224 338 L290 346 L290 618 L224 630 Z" fill="url(#vidrio)" stroke="#16131a" stroke-width="2"/>
+        <path d="M160 380 L200 350 M234 400 L280 362 M236 590 L282 552" stroke="#fff" stroke-width="5" opacity=".55" stroke-linecap="round"/>
+        <!-- hoja del calendario pegada en el vidrio -->
+        <path d="M168 420 L206 423 L206 476 L168 479 Z" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
+        <path d="M174 436 L200 437 M174 446 L200 447 M174 456 L200 457 M174 466 L200 467" stroke="#16131a" stroke-width="1.2"/>
+        <!-- manillas -->
+        <path d="M155 470 L159 470 L159 545 L155 546 Z" fill="#d7d4da" stroke="#16131a" stroke-width="2.5"/>
+        <path d="M282 470 L286 470 L286 535 L282 536 Z" fill="#d7d4da" stroke="#16131a" stroke-width="2.5"/>
+        <!-- poste de barbería -->
+        <path d="M328 340 L352 338 L352 350 L328 352 Z" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
+        <path d="M332 352 L348 350 L348 448 L332 452 Z" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
+        <g clip-path="url(#postecito)"><g class="pole-stripes"><path d="M320 350l40 24M320 370l40 24M320 390l40 24M320 410l40 24M320 430l40 24M320 450l40 24M320 470l40 24" stroke="#84355a" stroke-width="6"/></g></g>
+        <path d="M328 452 L352 448 L352 460 L328 464 Z" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
+        <!-- vereda en perspectiva -->
+        <path d="M-10 690 L385 612 L400 612 L400 810 L-10 810 Z" fill="#a5a1a6" stroke="#16131a" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-10 740 L400 650 M-10 800 L400 700 M90 810 L250 620 M250 810 L340 616" stroke="#16131a" stroke-width="2" opacity=".35"/>
+        <!-- solera -->
+        <path d="M-10 700 L400 616" stroke="#16131a" stroke-width="3" opacity=".5"/>
+      </svg>
+    </div>
     <div class="logo-ring">
       <svg width="110" height="130" viewBox="0 0 110 130" aria-hidden="true">
         <defs><clipPath id="wpole"><rect x="40" y="22" width="30" height="86" rx="15"/></clipPath></defs>
@@ -325,69 +439,177 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
         <button data-time="dia">Día</button><button data-time="tarde">Tarde</button><button data-time="noche">Noche</button>
       </div>
       <div class="scene" id="scene">
-        <svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Frontis de la barbería Barber Music 23">
+        <svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Frontis de la barbería Barber Music 23, estilo calle y hip hop">
           <defs>
-            <pattern id="stone" width="60" height="34" patternUnits="userSpaceOnUse">
-              <rect width="60" height="34" fill="#7b787e"/><path d="M0 17h60M30 0v17M0 17v17M60 17v17" stroke="#5f5c62" stroke-width="3"/>
+            <clipPath id="poleClip"><rect x="352" y="164" width="20" height="92" rx="10"/></clipPath>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#16131a" stroke-width="1.6"/></pattern>
+            <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="#16131a"/></pattern>
+            <pattern id="grime" width="90" height="90" patternUnits="userSpaceOnUse">
+              <path d="M12 20q6-4 10 2t-6 6-4-8z" fill="#16131a" opacity=".14"/>
+              <path d="M60 50q8-3 12 3t-8 7-6-6z" fill="#16131a" opacity=".11"/>
+              <circle cx="40" cy="78" r="2" fill="#16131a" opacity=".16"/>
+              <circle cx="76" cy="14" r="1.5" fill="#16131a" opacity=".16"/>
+              <circle cx="20" cy="62" r="1.2" fill="#f7f4ef" opacity=".25"/>
+              <circle cx="66" cy="30" r="1.2" fill="#f7f4ef" opacity=".2"/>
             </pattern>
-            <clipPath id="poleClip"><rect x="318" y="300" width="22" height="120" rx="11"/></clipPath>
+            <pattern id="metal" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#6f6c72"/><path d="M0 .75h10" stroke="#16131a" stroke-width="1.5"/><path d="M0 3.5h10" stroke="#9a979d" stroke-width="1"/></pattern>
+            <!-- reja plegable (tijera) estirada -->
+            <pattern id="gate" width="36" height="40" patternUnits="userSpaceOnUse"><path d="M1.5 0v40M34.5 0v40" stroke="#16131a" stroke-width="3"/><path d="M1.5 0L34.5 20L1.5 40M34.5 0L1.5 20L34.5 40" stroke="#16131a" stroke-width="2" fill="none"/></pattern>
+            <linearGradient id="lampLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset=".6" stop-color="#ffe7a8" stop-opacity=".25"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></linearGradient>
+            <radialGradient id="halo"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+            <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d8e1"/><stop offset="1" stop-color="#8fb4c0"/></linearGradient>
+            <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
           </defs>
+
+          <!-- cielo, sol/luna y cordillera -->
           <rect id="sky" width="400" height="700" fill="#bfe3f0"/>
-          <circle id="sun" cx="330" cy="70" r="34" fill="#fff3b0" stroke="#16131a" stroke-width="3"/>
-          <!-- techo -->
-          <path d="M10 170 L390 170 L370 140 L30 140 Z" fill="#9c4a3a" stroke="#16131a" stroke-width="4"/>
-          <!-- muro magenta -->
-          <rect x="20" y="170" width="360" height="430" fill="#84355a" stroke="#16131a" stroke-width="4"/>
-          <rect id="shade" x="20" y="170" width="360" height="430" fill="#16131a" opacity="0"/>
+          <circle id="sun" cx="330" cy="62" r="28" fill="#fff3b0" stroke="#16131a" stroke-width="3"/>
+          <path d="M0 120 L30 104 L64 112 L104 86 L140 104 L180 80 L218 100 L258 84 L298 98 L338 76 L372 96 L400 88 L400 130 L0 130Z" fill="#8d8a8f" stroke="#16131a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M94 93 L104 86 L113 93 L106 92 L100 96Z M170 87 L180 80 L190 88 L184 86 L176 91Z M328 83 L338 76 L348 84 L342 82 L334 87Z" fill="#f7f4ef" stroke="#16131a" stroke-width="1.5" stroke-linejoin="round"/>
+
+          <!-- cables y zapatillas colgando -->
+          <path d="M-10 22 Q200 74 410 40" fill="none" stroke="#16131a" stroke-width="2.5"/>
+          <path d="M-10 36 Q180 96 410 58" fill="none" stroke="#16131a" stroke-width="2"/>
+          <path d="M126 66 L118 96 M126 66 L140 90" stroke="#16131a" stroke-width="1.5" fill="none"/>
+          <g stroke="#16131a" stroke-width="2" stroke-linejoin="round">
+            <path d="M104 98 q1-7 9-7 l6 1 q4 4 10 5 l2 7 h-27z" fill="#f7f4ef"/>
+            <path d="M104 104 h27" stroke-width="3"/>
+            <path d="M112 97 l8 4" stroke="#84355a" stroke-width="3"/>
+            <g transform="rotate(18 146 96)"><path d="M134 92 q1-7 9-7 l6 1 q4 4 10 5 l2 7 h-27z" fill="#16131a"/><path d="M134 98 h27" stroke="#f7f4ef" stroke-width="2"/></g>
+          </g>
+
+          <!-- edificios vecinos -->
+          <rect x="0" y="96" width="24" height="504" fill="#6f6c72" stroke="#16131a" stroke-width="3"/>
+          <rect x="376" y="84" width="24" height="516" fill="#8d8a8f" stroke="#16131a" stroke-width="3"/>
+
+          <!-- parapeto y muro -->
+          <path d="M14 138 L14 118 L60 118 L64 123 L70 118 L210 118 L214 124 L221 118 L386 118 L386 138Z" fill="#5f5c62" stroke="#16131a" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="20" y="138" width="360" height="462" fill="#84355a" stroke="#16131a" stroke-width="4"/>
+          <rect x="20" y="138" width="360" height="462" fill="url(#grime)"/>
+          <rect x="22" y="140" width="356" height="14" fill="url(#hatch)" opacity=".45"/>
+          <rect x="352" y="262" width="26" height="336" fill="url(#dots)" opacity=".2"/>
+
           <!-- letrero -->
+          <rect x="66" y="157" width="280" height="70" rx="6" fill="#4a1d33"/>
           <g id="signG">
-            <rect x="60" y="188" width="280" height="70" rx="10" fill="#16131a" stroke="#16131a" stroke-width="4"/>
-            <text id="signText" x="200" y="236" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="40" letter-spacing="2" textLength="250" lengthAdjust="spacingAndGlyphs" fill="#f7f4ef">BARBER MUSIC <tspan fill="#c86a94">23</tspan></text>
+            <rect x="60" y="150" width="280" height="70" rx="6" fill="#16131a" stroke="#16131a" stroke-width="4"/>
+            <rect x="68" y="157" width="264" height="56" rx="3" fill="none" stroke="#f7f4ef" stroke-width="1.5" stroke-dasharray="6 4" opacity=".5"/>
+            <g fill="#8d8a8f" stroke="#16131a" stroke-width="1"><circle cx="70" cy="160" r="3"/><circle cx="330" cy="160" r="3"/><circle cx="70" cy="210" r="3"/><circle cx="330" cy="210" r="3"/></g>
+            <text id="signText" x="200" y="198" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="40" letter-spacing="2" textLength="250" lengthAdjust="spacingAndGlyphs" fill="#f7f4ef">BARBER MUSIC <tspan fill="#c86a94">23</tspan></text>
           </g>
-          <!-- ventana izquierda con afiche -->
-          <rect x="44" y="300" width="96" height="140" fill="#9fc3cf" stroke="#16131a" stroke-width="4"/>
-          <rect x="58" y="318" width="68" height="90" fill="#fba0ba" stroke="#16131a" stroke-width="3" transform="rotate(-4 92 363)"/>
-          <text x="92" y="360" text-anchor="middle" font-family="Bangers, Impact" font-size="18" fill="#16131a" transform="rotate(-4 92 363)">¡FADES!</text>
-          <!-- puertas de vidrio -->
-          <g class="door-hit" id="door" tabindex="0" role="button" aria-label="Abrir el calendario de la puerta">
-            <rect x="164" y="290" width="136" height="310" fill="#16131a"/>
-            <rect x="172" y="298" width="58" height="294" fill="#a9cdd8" stroke="#16131a" stroke-width="3"/>
-            <rect x="234" y="298" width="58" height="294" fill="#a9cdd8" stroke="#16131a" stroke-width="3"/>
-            <path d="M180 320l20-16M244 330l26-22" stroke="#fff" stroke-width="4" opacity=".6"/>
-            <!-- hoja del calendario pegada -->
-            <rect x="188" y="360" width="88" height="104" fill="#f7f4ef" stroke="#16131a" stroke-width="3" transform="rotate(2 232 412)"/>
-            <rect x="214" y="352" width="34" height="14" fill="#fba0ba" stroke="#16131a" stroke-width="2"/>
-            <g transform="rotate(2 232 412)" stroke="#16131a" stroke-width="1.5">
-              <path d="M196 384h72M196 400h72M196 416h72M196 432h72M196 448h72M220 376v80M244 376v80"/>
-            </g>
-            <text x="232" y="378" text-anchor="middle" font-family="Bangers, Impact" font-size="12" fill="#84355a">RESERVA AQUÍ</text>
-            <use id="doorTag" href="#t-mic" x="246" y="408" width="26" height="26" opacity="0"/>
-            <rect x="222" y="470" width="6" height="40" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
-            <rect x="236" y="470" width="6" height="40" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
-          </g>
-          <!-- poste de barbería -->
-          <rect x="314" y="290" width="30" height="10" rx="3" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
-          <rect x="318" y="300" width="22" height="120" rx="11" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
+          <g stroke="#16131a" stroke-width="4" stroke-linecap="round"><path d="M168 220v12M226 220v7M262 220v16"/></g>
+          <g fill="#16131a"><circle cx="168" cy="234" r="3"/><circle cx="262" cy="238" r="3"/></g>
+
+          <!-- poste de barbería (a la derecha del letrero) -->
+          <g transform="translate(-5 0)">
+          <path d="M374 168 h4 M374 252 h4" stroke="#16131a" stroke-width="3"/>
+          <rect x="348" y="156" width="28" height="9" rx="3" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
+          <rect x="352" y="164" width="20" height="92" rx="10" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
           <g clip-path="url(#poleClip)"><g class="pole-stripes">
-            <path d="M310 300l40 22M310 318l40 22M310 336l40 22M310 354l40 22M310 372l40 22M310 390l40 22M310 408l40 22M310 426l40 22M310 444l40 22" stroke="#84355a" stroke-width="7"/>
+            <path d="M344 160l36 20M344 178l36 20M344 196l36 20M344 214l36 20M344 232l36 20M344 250l36 20M344 268l36 20M344 286l36 20" stroke="#84355a" stroke-width="7"/>
           </g></g>
-          <rect id="poleGlow" x="306" y="290" width="46" height="140" rx="20" fill="#fba0ba" opacity="0"/>
-          <rect x="314" y="420" width="30" height="10" rx="3" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
-          <!-- vereda -->
-          <rect x="0" y="600" width="400" height="100" fill="#a5a1a6" stroke="#16131a" stroke-width="4"/>
-          <path d="M0 640h400M90 600v100M210 600v100M330 600v100" stroke="#16131a" stroke-width="2" opacity=".4"/>
-          <text x="200" y="680" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="14" fill="#16131a">AV. EL PARRÓN 1499 · SAN RAMÓN</text>
-          <!-- persiana (de noche, cerrado) -->
-          <g id="shutter" opacity="0">
-            <rect x="164" y="290" width="136" height="310" fill="#5f5c62" stroke="#16131a" stroke-width="3"/>
-            <path d="M164 310h136M164 330h136M164 350h136M164 370h136M164 390h136M164 410h136M164 430h136M164 450h136M164 470h136M164 490h136M164 510h136M164 530h136M164 550h136M164 570h136" stroke="#16131a" stroke-width="2"/>
-            <rect x="182" y="420" width="100" height="36" rx="6" fill="#16131a"/>
-            <text x="232" y="445" text-anchor="middle" font-family="Bangers, Impact" font-size="20" fill="#fba0ba">CERRADO</text>
+          <rect id="poleGlow" x="342" y="152" width="40" height="114" rx="18" fill="#fba0ba" opacity="0"/>
+          <rect x="348" y="255" width="28" height="9" rx="3" fill="#f7f4ef" stroke="#16131a" stroke-width="3"/>
           </g>
+
+          <!-- graffiti pequeño entre letrero y cortina -->
+          <g transform="rotate(-5 84 248)" filter="url(#rough)">
+            <text x="84" y="260" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="30" fill="#f7f4ef" stroke="#f7f4ef" stroke-width="8" stroke-linejoin="round">BM23</text>
+            <text x="84" y="260" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="30" fill="#fba0ba" stroke="#16131a" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke">BM23</text>
+          </g>
+          <use href="#t-crown" x="116" y="226" width="22" height="22" transform="rotate(14 127 237)"/>
+
+          <!-- foco de muro (se enciende de noche) -->
+          <path d="M306 228 v8" stroke="#16131a" stroke-width="3"/>
+          <path d="M292 236 h28 l-5 10 h-18z" fill="#16131a" stroke="#16131a" stroke-width="2" stroke-linejoin="round"/>
+          <ellipse cx="306" cy="248" rx="7" ry="3" fill="#f7f4ef" stroke="#16131a" stroke-width="1.5"/>
+
+          <!-- caja de la cortina metálica (ancho de la mampara) -->
+          <rect x="34" y="266" width="332" height="24" fill="url(#metal)" stroke="#16131a" stroke-width="3"/>
+          <path d="M60 276 c6-6 10 6 16 0 s8 4 14-2 M300 279 q8-8 14 0" stroke="#f7f4ef" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- rejas plegables recogidas a los costados -->
+          <g stroke="#16131a" stroke-linejoin="round">
+            <rect x="32" y="290" width="4" height="310" fill="#16131a"/>
+            <path d="M40 290v310M48 290v310M56 290v310" stroke-width="3"/>
+            <path d="M40 300L56 312L40 324L56 336L40 348L56 360L40 372L56 384L40 396L56 408L40 420L56 432L40 444L56 456L40 468L56 480L40 492L56 504L40 516L56 528L40 540L56 552L40 564L56 576L40 588" stroke-width="2" fill="none"/>
+            <rect x="364" y="290" width="4" height="310" fill="#16131a"/>
+            <path d="M344 290v310M352 290v310M360 290v310" stroke-width="3"/>
+            <path d="M360 300L344 312L360 324L344 336L360 348L344 360L360 372L344 384L360 396L344 408L360 420L344 432L360 444L344 456L360 468L344 480L360 492L344 504L360 516L344 528L360 540L344 552L360 564L344 576L360 588" stroke-width="2" fill="none"/>
+          </g>
+
+          <rect id="shade" x="20" y="138" width="360" height="462" fill="#16131a" opacity="0"/>
+
+          <!-- mampara de vidrio (ancha) -->
+          <g class="door-hit" id="door" tabindex="0" role="button" aria-label="Abrir el calendario de la mampara">
+            <rect x="60" y="290" width="280" height="310" fill="#16131a"/>
+            <rect x="67" y="297" width="64" height="296" fill="url(#glassG)" stroke="#16131a" stroke-width="2"/>
+            <rect x="135" y="297" width="63" height="296" fill="url(#glassG)" stroke="#16131a" stroke-width="2"/>
+            <rect x="202" y="297" width="63" height="296" fill="url(#glassG)" stroke="#16131a" stroke-width="2"/>
+            <rect x="269" y="297" width="64" height="296" fill="url(#glassG)" stroke="#16131a" stroke-width="2"/>
+            <path d="M74 330l30-26M144 340l26-22M212 570l30-26M278 336l34-30M84 580l24-20" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+            <!-- afiches pegados por dentro del vidrio -->
+            <rect x="76" y="320" width="48" height="66" fill="#fba0ba" stroke="#16131a" stroke-width="2.5" transform="rotate(-4 100 353)"/>
+            <text x="100" y="358" text-anchor="middle" font-family="Bangers, Impact" font-size="15" fill="#16131a" textLength="40" lengthAdjust="spacingAndGlyphs" transform="rotate(-4 100 353)">¡FADES!</text>
+            <g transform="rotate(-3 301 350)">
+              <rect x="278" y="316" width="46" height="62" fill="#f7f4ef" stroke="#16131a" stroke-width="2.5"/>
+              <text x="301" y="334" text-anchor="middle" font-family="Bangers, Impact" font-size="11" fill="#16131a" textLength="38" lengthAdjust="spacingAndGlyphs">FREESTYLE</text>
+              <text x="301" y="352" text-anchor="middle" font-family="Bangers, Impact" font-size="14" fill="#84355a" textLength="38" lengthAdjust="spacingAndGlyphs">VIERNES</text>
+              <text x="301" y="368" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="9" fill="#16131a">22:00</text>
+            </g>
+            <g transform="rotate(5 300 412)">
+              <rect x="280" y="388" width="42" height="50" fill="#16131a" stroke="#f7f4ef" stroke-width="2"/>
+              <text x="301" y="406" text-anchor="middle" font-family="Bangers, Impact" font-size="12" fill="#fba0ba" textLength="32" lengthAdjust="spacingAndGlyphs">BEATS</text>
+              <text x="301" y="430" text-anchor="middle" font-family="Bangers, Impact" font-size="12" fill="#f7f4ef" textLength="32" lengthAdjust="spacingAndGlyphs">&amp; FADES</text>
+            </g>
+            <!-- hoja del calendario pegada -->
+            <rect x="156" y="360" width="88" height="104" fill="#f7f4ef" stroke="#16131a" stroke-width="3" transform="rotate(2 200 412)"/>
+            <rect x="182" y="352" width="34" height="14" fill="#fba0ba" stroke="#16131a" stroke-width="2"/>
+            <g transform="rotate(2 200 412)" stroke="#16131a" stroke-width="1.5">
+              <path d="M164 384h72M164 400h72M164 416h72M164 432h72M164 448h72M188 376v80M212 376v80"/>
+            </g>
+            <text x="200" y="378" text-anchor="middle" font-family="Bangers, Impact" font-size="12" fill="#84355a">RESERVA AQUÍ</text>
+            <use id="doorTag" href="#t-mic" x="214" y="408" width="26" height="26" opacity="0"/>
+            <!-- manillas de las hojas centrales -->
+            <rect x="126" y="470" width="6" height="44" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
+            <rect x="268" y="470" width="6" height="44" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
+            <!-- stickers en el marco -->
+            <circle cx="64" cy="540" r="6" fill="#fba0ba" stroke="#16131a" stroke-width="2"/>
+            <circle cx="336" cy="470" r="7" fill="#f7f4ef" stroke="#16131a" stroke-width="2"/>
+            <text x="336" y="474" text-anchor="middle" font-family="Bangers, Impact" font-size="8" fill="#84355a">23</text>
+          </g>
+
+
+          <!-- vereda, solera y calle -->
+          <rect x="0" y="600" width="400" height="60" fill="#a5a1a6" stroke="#16131a" stroke-width="4"/>
+          <rect x="2" y="602" width="396" height="14" fill="url(#hatch)" opacity=".35"/>
+          <path d="M0 630h400M70 600v60M190 600v60M300 600v60" stroke="#16131a" stroke-width="2" opacity=".4"/>
+          <path d="M118 612 l8 8 -3 6 7 9 M250 642 l10 -6 6 8 M330 606 l-6 10" stroke="#16131a" stroke-width="1.5" fill="none" opacity=".6"/>
+          <g fill="#7b787e"><ellipse cx="150" cy="646" rx="4" ry="2"/><ellipse cx="230" cy="620" rx="3" ry="1.5"/><ellipse cx="350" cy="650" rx="4" ry="2"/></g>
+          <g transform="rotate(-24 62 644)"><rect x="54" y="638" width="18" height="10" rx="2" fill="#fba0ba" stroke="#16131a" stroke-width="2"/><path d="M58 638v10M66 638l-2 10" stroke="#16131a" stroke-width="1.2"/></g>
+          <rect x="0" y="660" width="400" height="12" fill="#c9c6cb" stroke="#16131a" stroke-width="3"/>
+          <rect x="0" y="672" width="400" height="28" fill="#3a363d"/>
+          <text x="200" y="691" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="12" letter-spacing="1" fill="#f7f4ef">AV. EL PARRÓN 1499 · SAN RAMÓN</text>
+
+          <!-- de noche: cortina abajo y rejas cerradas -->
+          <g id="shutter" opacity="0">
+            <rect x="60" y="290" width="280" height="310" fill="url(#metal)" stroke="#16131a" stroke-width="3"/>
+            <g transform="rotate(-6 200 380)">
+              <text x="200" y="400" text-anchor="middle" font-family="Bangers, Impact, sans-serif" font-size="80" letter-spacing="2" fill="none" stroke="#fba0ba" stroke-width="3" stroke-linejoin="round">BM23</text>
+              <path d="M146 404v14M230 402v20M262 400v10" stroke="#fba0ba" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path d="M96 540 c6-12 12 6 18-4 s10 8 16-2 M250 556 q10-10 20 0 t20 0" stroke="#f7f4ef" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+            <rect x="36" y="290" width="328" height="310" fill="url(#gate)" opacity=".75"/>
+            <rect x="150" y="452" width="100" height="36" rx="6" fill="#16131a"/>
+            <text x="200" y="477" text-anchor="middle" font-family="Bangers, Impact" font-size="20" fill="#fba0ba">CERRADO</text>
+            <path d="M194 584 v-6 a6 6 0 0 1 12 0 v6" stroke="#16131a" stroke-width="2.5" fill="none"/>
+            <rect x="190" y="584" width="20" height="12" rx="2" fill="#c9c6cb" stroke="#16131a" stroke-width="2"/>
+          </g>
+          <g id="lampGlow" opacity="0" style="mix-blend-mode:screen" pointer-events="none"><path d="M296 250 L316 250 L380 600 L230 600Z" fill="url(#lampLight)"/><circle cx="306" cy="250" r="26" fill="url(#halo)"/></g>
         </svg>
       </div>
       <div class="hint" id="hint"><span>Toca la puerta para reservar</span></div>
-      <button class="btn primary" id="verHoras" style="position:absolute;left:16px;right:16px;width:auto;bottom:100px;z-index:4">Ver horas disponibles</button>
+      <button class="btn primary" id="verHoras" style="position:absolute;left:16px;right:16px;width:auto;bottom:104px;z-index:4">Ver horas disponibles</button>
     </div>
     <div class="note" id="openState"></div>
   </section>
@@ -395,6 +617,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   <!-- Calendario -->
   <section class="screen" id="calendario" data-mode="user">
     <div class="top"><button class="back" data-back aria-label="Volver">←</button><h2>Reserva tu hora</h2></div>
+    <div class="door-scene">
+    <span class="reflejo r1"></span><span class="reflejo r2"></span><span class="reflejo r3"></span>
     <div class="glass">
       <div class="row"><strong>Diciembre 2026</strong><span class="muted">Elige un día</span></div>
       <div class="month" id="month"></div>
@@ -405,6 +629,8 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       <div class="slots" id="slots"></div>
       <div class="legend"><span><i style="background:#fff"></i>Libre</span><span><i style="background:#e2e2e2"></i>Tomada (tag)</span><span><i style="background:var(--tinta)"></i>Bloqueada</span></div>
       <p class="muted" style="margin-top:8px">El 10 de 15:00 a 18:00 el barbero está a domicilio.</p>
+    </div>
+    <div class="manilla" aria-hidden="true"><span class="base b1"></span><span class="base b2"></span><span class="barra"></span></div>
     </div>
   </section>
 
@@ -548,10 +774,10 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
   </section>
 
   <nav class="tabbar" id="userTabs" aria-label="Navegación cliente">
-    <button data-go="mural" data-t="mural"><svg><use href="#i-home"/></svg>Mural</button>
-    <button data-go="frontis" data-t="frontis"><svg><use href="#i-cal"/></svg>Reservar</button>
-    <button data-go="catalogo" data-t="catalogo"><svg><use href="#i-tag"/></svg>Servicios</button>
-    <button data-go="beneficios" data-t="beneficios"><svg><use href="#i-star"/></svg>Beneficios</button>
+    <button data-go="mural" data-t="mural"><svg><use href="#t-spray"/></svg>Mural</button>
+    <button data-go="frontis" data-t="frontis"><svg><use href="#t-calg"/></svg>Reservar</button>
+    <button data-go="catalogo" data-t="catalogo"><svg><use href="#t-blade"/></svg>Servicios</button>
+    <button data-go="beneficios" data-t="beneficios"><svg><use href="#t-crown"/></svg>Beneficios</button>
   </nav>
 
   <!-- ===================== ADMINISTRADOR ===================== -->
@@ -571,7 +797,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
       <div class="alert"><strong>En 10 minutos:</strong> corte de Mr. Fade a las 16:00.</div>
       <div class="alert"><strong>Hora modificada:</strong> El Flaco pasó del jueves 11:00 al viernes 12:00. Se avisó a la lista de espera.</div>
       <div style="overflow-x:auto"><table class="agenda" id="agendaTbl"></table></div>
-      <p class="muted" style="margin-top:8px">Rosa: reservado (con tag). Gris: bloqueado.</p>
+      <p class="muted" style="margin-top:8px">Gris claro: reservado (con tag). Gris oscuro: bloqueado.</p>
       <h3>Bloquear tiempo</h3>
       <div class="panel"><div class="row"><span>Almuerzo diario 14:00–15:00</span><button class="toggle" aria-pressed="true" aria-label="Almuerzo"></button></div></div>
       <div class="panel"><div class="row"><span>A domicilio · jue 10, 15:00–18:00</span><button class="toggle" aria-pressed="true" aria-label="A domicilio"></button></div><p class="muted">Bloquea el tramo, muestra aviso en la app y notifica a los clientes.</p></div>
@@ -683,15 +909,16 @@ function setMode(admin){
   show(admin ? 'a-login' : (state.logged ? 'frontis' : 'bienvenida'), false);
 }
 $('#modeUser').onclick = () => setMode(false);
+$('#protoMini').onclick = () => { const admin = $('#modeAdmin').getAttribute('aria-pressed')!=='true'; setMode(admin); $('#protoMini').setAttribute('aria-label', admin ? 'Cambiar a vista cliente' : 'Cambiar a vista barbero'); };
 $('#modeAdmin').onclick = () => setMode(true);
 $('#restart').onclick = () => { state.logged=false; state.history=[]; $('#doorTag').setAttribute('opacity','0'); setMode(false); };
 $('#mute').onclick = e => { state.muted = !state.muted; e.target.textContent = 'Sonido: ' + (state.muted?'no':'sí'); e.target.setAttribute('aria-pressed', state.muted); };
 
 /* ---------- Frontis: día / tarde / noche ---------- */
 const SCENES = {
-  dia:   { sky:'#bfe3f0', sun:'#fff3b0', sunY:70,  shade:0,   sign:'#f7f4ef', glow:0,   shutter:0, open:'Abierto · Lunes a sábado 10:00–21:00' },
-  tarde: { sky:'#f3a86b', sun:'#ffcf7a', sunY:150, shade:.15, sign:'#fba0ba', glow:.15, shutter:0, open:'Abierto · Cierra a las 21:00' },
-  noche: { sky:'#1d1830', sun:'#e9e4d0', sunY:70,  shade:.45, sign:'#fba0ba', glow:.45, shutter:1, open:'Cerrado ahora · Igual puedes reservar para mañana' }
+  dia:   { sky:'#bfe3f0', sun:'#fff3b0', sunY:62, shade:0,   sign:'#f7f4ef', glow:0,   lamp:0,   shutter:0, open:'Abierto · Lunes a sábado 10:00–21:00' },
+  tarde: { sky:'#f3a86b', sun:'#ffcf7a', sunY:94, shade:.15, sign:'#fba0ba', glow:.15, lamp:.25, shutter:0, open:'Abierto · Cierra a las 21:00' },
+  noche: { sky:'#1d1830', sun:'#e9e4d0', sunY:62, shade:.45, sign:'#fba0ba', glow:.45, lamp:.85, shutter:1, open:'Cerrado ahora · Igual puedes reservar para mañana' }
 };
 function setTime(t){
   const s = SCENES[t];
@@ -701,6 +928,7 @@ function setTime(t){
   $('#signText').setAttribute('fill', s.sign);
   $('#signText').style.filter = t==='noche' ? 'drop-shadow(0 0 6px #fba0ba)' : 'none';
   $('#poleGlow').setAttribute('opacity', s.glow);
+  $('#lampGlow').setAttribute('opacity', s.lamp);
   $('#shutter').setAttribute('opacity', s.shutter);
   $('#openState').textContent = s.open;
   $('#hint span').textContent = t==='noche' ? 'O toca la persiana' : 'O toca la puerta';
@@ -713,7 +941,7 @@ setTime(h>=7 && h<17 ? 'dia' : h>=17 && h<21 ? 'tarde' : 'noche');
 /* ---------- Zoom a la puerta ---------- */
 function openDoor(){
   const scene = $('#scene');
-  scene.style.transformOrigin = '58% 60%';
+  scene.style.transformOrigin = '50% 60%';
   scene.classList.add('zoom');
   setTimeout(() => show('calendario'), 700);
 }
